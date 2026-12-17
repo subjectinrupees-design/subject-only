@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 
 void main() {
@@ -15,13 +16,31 @@ class _SubjectOnlyAppState extends State<SubjectOnlyApp> {
   bool isDark = false;
   bool isTelugu = false;
 
+  static const navy = Color(0xFF171044);
+  static const purple = Color(0xFF6500B9);
+  static const gold = Color(0xFFFFD21F);
+  static const pink = Color(0xFFFF72B6);
+
+  final List<Map<String, dynamic>> subjects = [
+    {'en':'General Studies','te':'జనరల్ స్టడీస్','icon':Icons.menu_book,'color':Colors.blue},
+    {'en':'Mathematics','te':'గణితం','icon':Icons.calculate,'color':pink},
+    {'en':'Reasoning','te':'రీజనింగ్','icon':Icons.psychology,'color':Colors.orange},
+    {'en':'General Science','te':'జనరల్ సైన్స్','icon':Icons.science,'color':Colors.green},
+    {'en':'English','te':'ఇంగ్లీష్','icon':Icons.translate,'color':purple},
+    {'en':'Telangana GK','te':'తెలంగాణ జీకే','icon':Icons.location_city,'color':Colors.teal},
+    {'en':'Current Affairs','te':'కరెంట్ అఫైర్స్','icon':Icons.newspaper,'color':pink},
+    {'en':'Mock Tests','te':'మాక్ టెస్టులు','icon':Icons.quiz,'color':gold},
+    {'en':'Indian History','te':'భారత చరిత్ర','icon':Icons.history_edu,'color':Colors.brown},
+    {'en':'Indian Polity','te':'భారత రాజ్యాంగం','icon':Icons.account_balance,'color':Colors.indigo},
+    {'en':'Geography','te':'భూగోళ శాస్త్రం','icon':Icons.public,'color':Colors.cyan},
+    {'en':'Economics','te':'ఆర్థిక శాస్త్రం','icon':Icons.currency_rupee,'color':Colors.green},
+    {'en':'Biology','te':'జీవశాస్త్రం','icon':Icons.biotech,'color':Colors.lightGreen},
+    {'en':'Physics','te':'భౌతిక శాస్త్రం','icon':Icons.bolt,'color':Colors.deepOrange},
+    {'en':'Chemistry','te':'రసాయన శాస్త్రం','icon':Icons.science,'color':Colors.purple},
+  ];
+
   @override
   Widget build(BuildContext context) {
-    const navy = Color(0xFF171044);
-    const purple = Color(0xFF6500B9);
-    const gold = Color(0xFFFFD21F);
-    const pink = Color(0xFFFF72B6);
-
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'SUBJECT ONLY',
@@ -37,7 +56,6 @@ class _SubjectOnlyAppState extends State<SubjectOnlyApp> {
           child: Column(
             children: [
               Container(
-                width: double.infinity,
                 padding: const EdgeInsets.all(18),
                 decoration: const BoxDecoration(
                   color: navy,
@@ -49,48 +67,35 @@ class _SubjectOnlyAppState extends State<SubjectOnlyApp> {
                   children: [
                     Row(
                       children: [
-                        const Icon(
-                          Icons.menu_book_rounded,
-                          color: pink,
-                          size: 42,
-                        ),
+                        const Icon(Icons.menu_book_rounded,
+                            color: pink, size: 42),
                         const SizedBox(width: 10),
                         const Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(
-                                'SUBJECT ONLY',
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 23,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              Text(
-                                "DON'T PANIC. GO SUPERSONIC!",
-                                style: TextStyle(
-                                  color: gold,
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
+                              Text('SUBJECT ONLY',
+                                  style: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 23,
+                                      fontWeight: FontWeight.bold)),
+                              Text("DON'T PANIC. GO SUPERSONIC!",
+                                  style: TextStyle(
+                                      color: gold,
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.bold)),
                             ],
                           ),
                         ),
                         IconButton(
-                          onPressed: () {
-                            setState(() => isTelugu = !isTelugu);
-                          },
-                          icon: const Icon(
-                            Icons.language,
-                            color: Colors.white,
-                          ),
+                          onPressed: () => setState(
+                              () => isTelugu = !isTelugu),
+                          icon: const Icon(Icons.language,
+                              color: Colors.white),
                         ),
                         IconButton(
-                          onPressed: () {
-                            setState(() => isDark = !isDark);
-                          },
+                          onPressed: () =>
+                              setState(() => isDark = !isDark),
                           icon: Icon(
                             isDark ? Icons.light_mode : Icons.dark_mode,
                             color: gold,
@@ -102,16 +107,13 @@ class _SubjectOnlyAppState extends State<SubjectOnlyApp> {
                     Text(
                       isTelugu ? 'నమస్కారం అభ్యర్థి!' : 'Hello, Aspirant!',
                       style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 25,
-                        fontWeight: FontWeight.bold,
-                      ),
+                          color: Colors.white,
+                          fontSize: 25,
+                          fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(height: 6),
-                    const Text(
-                      'STUDY  •  PRACTICE  •  CONQUER',
-                      style: TextStyle(color: pink, fontSize: 12),
-                    ),
+                    const Text('STUDY • PRACTICE • CONQUER',
+                        style: TextStyle(color: pink, fontSize: 12)),
                   ],
                 ),
               ),
@@ -120,10 +122,13 @@ class _SubjectOnlyAppState extends State<SubjectOnlyApp> {
                   padding: const EdgeInsets.all(16),
                   children: [
                     TextField(
+                      onChanged: (value) => setState(() {
+                        searchText = value.toLowerCase();
+                      }),
                       decoration: InputDecoration(
                         hintText: isTelugu
                             ? 'విషయాలు వెతకండి...'
-                            : 'Search subjects and topics...',
+                            : 'Search subjects...',
                         prefixIcon: const Icon(Icons.search),
                         filled: true,
                         border: OutlineInputBorder(
@@ -141,44 +146,26 @@ class _SubjectOnlyAppState extends State<SubjectOnlyApp> {
                       ),
                       child: Row(
                         children: [
-                          const Icon(
-                            Icons.emoji_events,
-                            color: gold,
-                            size: 45,
-                          ),
+                          const Icon(Icons.emoji_events,
+                              color: gold, size: 45),
                           const SizedBox(width: 15),
                           Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  isTelugu
-                                      ? 'మీ అభ్యాసం ప్రారంభించండి'
-                                      : 'Your Preparation Starts Here',
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                                const SizedBox(height: 5),
-                                const Text(
-                                  'Dream Big. Prepare Hard.',
-                                  style: TextStyle(color: pink),
-                                ),
-                              ],
+                            child: Text(
+                              isTelugu
+                                  ? 'మీ అభ్యాసం ప్రారంభించండి'
+                                  : 'Your Preparation Starts Here',
+                              style: const TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold),
                             ),
                           ),
                         ],
                       ),
                     ),
                     const SizedBox(height: 22),
-                    Text(
-                      isTelugu ? 'విషయాలు' : 'EXPLORE SUBJECTS',
-                      style: const TextStyle(
-                        fontSize: 19,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
+                    Text(isTelugu ? 'విషయాలు' : 'EXPLORE SUBJECTS',
+                        style: const TextStyle(
+                            fontSize: 19, fontWeight: FontWeight.bold)),
                     const SizedBox(height: 14),
                     GridView.count(
                       crossAxisCount: 2,
@@ -186,53 +173,75 @@ class _SubjectOnlyAppState extends State<SubjectOnlyApp> {
                       physics: const NeverScrollableScrollPhysics(),
                       crossAxisSpacing: 12,
                       mainAxisSpacing: 12,
-                      childAspectRatio: 1.55,
-                      children: [
-                        subjectCard(context, 'General Studies',
-                            'జనరల్ స్టడీస్', Icons.menu_book, Colors.blue),
-                        subjectCard(context, 'Mathematics',
-                            'గణితం', Icons.calculate, pink),
-                        subjectCard(context, 'Reasoning',
-                            'రీజనింగ్', Icons.psychology, Colors.orange),
-                        subjectCard(context, 'General Science',
-                            'జనరల్ సైన్స్', Icons.science, Colors.green),
-                        subjectCard(context, 'English',
-                            'ఇంగ్లీష్', Icons.translate, purple),
-                        subjectCard(context, 'Telangana GK',
-                            'తెలంగాణ జీకే', Icons.location_city, Colors.teal),
-                        subjectCard(context, 'Current Affairs',
-                            'కరెంట్ అఫైర్స్', Icons.newspaper, pink),
-                        subjectCard(context, 'Mock Tests',
-                            'మాక్ టెస్టులు', Icons.quiz, gold),
-                      ],
+                      childAspectRatio: 1.45,
+                      children: subjects.where((s) {
+                        return (s['en'] as String)
+                            .toLowerCase()
+                            .contains(searchText);
+                      }).map((s) {
+                        return InkWell(
+                          borderRadius: BorderRadius.circular(16),
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => SubjectPage(
+                                  title: isTelugu ? s['te'] : s['en'],
+                                  color: s['color'],
+                                  isTelugu: isTelugu,
+                                ),
+                              ),
+                            );
+                          },
+                          child: Container(
+                            padding: const EdgeInsets.all(12),
+                            decoration: BoxDecoration(
+                              color: Theme.of(context).cardColor,
+                              borderRadius: BorderRadius.circular(16),
+                              border: Border.all(
+                                color: (s['color'] as Color)
+                                    .withValues(alpha: 0.4),
+                              ),
+                            ),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Icon(s['icon'],
+                                    color: s['color'], size: 30),
+                                const SizedBox(height: 7),
+                                Text(
+                                  isTelugu ? s['te'] : s['en'],
+                                  textAlign: TextAlign.center,
+                                  style: const TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 13),
+                                ),
+                              ],
+                            ),
+                          ),
+                        );
+                      }).toList(),
                     ),
                     const SizedBox(height: 22),
                     Container(
                       padding: const EdgeInsets.all(18),
                       decoration: BoxDecoration(
                         gradient: const LinearGradient(
-                          colors: [purple, navy],
-                        ),
+                            colors: [purple, navy]),
                         borderRadius: BorderRadius.circular(18),
                       ),
                       child: const Column(
                         children: [
-                          Text(
-                            "DON'T PANIC.",
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
-                              fontSize: 20,
-                            ),
-                          ),
-                          Text(
-                            'GO SUPERSONIC!',
-                            style: TextStyle(
-                              color: gold,
-                              fontWeight: FontWeight.bold,
-                              fontSize: 23,
-                            ),
-                          ),
+                          Text("DON'T PANIC.",
+                              style: TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 20)),
+                          Text('GO SUPERSONIC!',
+                              style: TextStyle(
+                                  color: gold,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 23)),
                         ],
                       ),
                     ),
@@ -245,53 +254,52 @@ class _SubjectOnlyAppState extends State<SubjectOnlyApp> {
       ),
     );
   }
+
+  String searchText = '';
 }
 
-Widget subjectCard(
-  BuildContext context,
-  String english,
-  String telugu,
-  IconData icon,
-  Color color,
-) {
-  return Builder(
-    builder: (context) {
-      return InkWell(
-        borderRadius: BorderRadius.circular(16),
-        onTap: () {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text('$english section selected!'),
-            ),
-          );
-        },
-        child: Container(
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            color: Theme.of(context).cardColor,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: color.withValues(alpha: 0.35),
-            ),
-          ),
+class SubjectPage extends StatelessWidget {
+  final String title;
+  final Color color;
+  final bool isTelugu;
+
+  const SubjectPage({
+    super.key,
+    required this.title,
+    required this.color,
+    required this.isTelugu,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(title),
+        backgroundColor: const Color(0xFF171044),
+        foregroundColor: Colors.white,
+      ),
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(icon, color: color, size: 30),
-              const SizedBox(height: 7),
+              Icon(Icons.menu_book, size: 65, color: color),
+              const SizedBox(height: 20),
+              Text(title,
+                  style: const TextStyle(
+                      fontSize: 24, fontWeight: FontWeight.bold)),
+              const SizedBox(height: 12),
               Text(
-                english,
+                isTelugu
+                    ? 'అధ్యయన అంశాలు త్వరలో అందుబాటులో ఉంటాయి.'
+                    : 'Study lessons and practice questions coming soon.',
                 textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 13,
-                ),
               ),
             ],
           ),
         ),
-      );
-    },
-  );
+      ),
+    );
+  }
 }
-
